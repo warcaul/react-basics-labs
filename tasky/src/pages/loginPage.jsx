@@ -9,9 +9,14 @@ const LoginPage = () => {
 
     const [userName, setUserName] = useState("");
     const [password, setPassword] = useState("");
+    const [errorMessage, setErrorMessage] = useState("");
 
-    const login = () => {
-        context.authenticate(userName, password);
+    const login = async () => {
+        setErrorMessage("");
+        const result = await context.authenticate(userName, password);
+        if (!result.success) {
+            setErrorMessage(result.msg);
+        }
     };
 
     let location = useLocation();
@@ -50,6 +55,10 @@ const LoginPage = () => {
                         setPassword(e.target.value);
                     }}
                 />
+                
+                {errorMessage && (
+                    <Typography color="error">{errorMessage}</Typography>
+                )}
 
                 <Button variant="contained" onClick={login}>
                     Log in

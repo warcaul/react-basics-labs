@@ -16,17 +16,25 @@ const AuthContextProvider = (props) => {
   }
 
   const authenticate = async (username, password) => {
-    const result = await login(username, password);
-    if (result.token) {
-      setToken(result.token)
-      setIsAuthenticated(true);
-      setUserName(username);
+    try {
+      const result = await login(username, password);
+      if (result.token) {
+        setToken(result.token)
+        setIsAuthenticated(true);
+        setUserName(username);
+      }
+      return result;
+    } catch {
+      return { success: false, msg: "Could not reach the server. Please try again later." };
     }
   };
 
   const register = async (username, password) => {
-    const result = await signup(username, password);
-    return result.success;
+    try {
+      return await signup(username, password);
+    } catch {
+      return { success: false, msg: "Could not reach the server. Please try again later." };
+    }
   };
 
   const signout = () => {
